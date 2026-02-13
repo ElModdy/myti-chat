@@ -14,7 +14,7 @@ function login(req, callback){
       file = "chat.html";
     }
   } catch (e) {}
-  fs.readFile("./template/" + file, "utf8", function(err, content){
+  fs.readFile("./views/" + file, "utf8", function(err, content){
     callback(content);
   });
 }
@@ -30,8 +30,8 @@ function loginComplete(req, callback){
       classes = "main-box";
     }
   } catch (e) {}
-  fs.readFile("./template/" + file, "utf8", function(err, content){
-    fs.readFile('./template/wrapper.html', "utf8", function(err, wrapperData) {
+  fs.readFile("./views/" + file, "utf8", function(err, content){
+    fs.readFile('./views/wrapper.html', "utf8", function(err, wrapperData) {
       var settings = {
         classes: classes,
         content: content
@@ -50,14 +50,12 @@ router.get('/login', function (req, res, next) {
 });
 
 router.get('/', function (req, res, next) {
-  console.log("sdiaiuui");
   loginComplete(req, function(data){
     res.send(data);
   })
 });
 
 router.post('/', function (req, res, next) {
-  console.log("SONO DENTRO LA REGISTRAZIONE");
   if (req.body.password !== req.body.passwordConf) {
     var err = new Error('Passwords do not match.');
     err.status = 400;
@@ -69,7 +67,6 @@ router.post('/', function (req, res, next) {
     req.body.username &&
     req.body.password &&
     req.body.passwordConf) {
-      console.log("I CAMPI CI SONO TUTTU");
 
     var userData = {
       email: req.body.email,
@@ -80,14 +77,12 @@ router.post('/', function (req, res, next) {
 
     User.create(userData, function (error, user) {
       if (error) {
-        console.log("UN ERRORE DI MERDA CI HA ROVINATO");
         return next(error);
       } else {
-        console.log("IL DATABASE NON È COSÌ BASTARDO");
         req.session.userId = user._id;
 
 
-        fs.readFile('./template/confreg.html', "utf8", function(err, data) {
+        fs.readFile('./views/confreg.html', "utf8", function(err, data) {
 
 
           var settings = {
@@ -115,7 +110,6 @@ router.post('/', function (req, res, next) {
       }
     });
   }else {
-    console.log("SCHERZAVO, È UN FIGLIO DI PUTTANA");
     var err = new Error('All fields required.');
     err.status = 400;
     return next(err);

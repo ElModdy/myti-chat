@@ -25,10 +25,10 @@ function callback(data){
     var classes = 'col-sm-8 col-sm-offset-2 col-lg-4 col-lg-offset-4';
     $('#wrapper').fadeOut('slow', function() {
       $('#wrapper').empty().append(data);
-      if(data.indexOf("sambossino") != -1){
+      if(data.indexOf("loggedIn") != -1){
         socket = io.connect({'forceNew': true});
         socket.on('chat message', function(msg){
-          console.log("messaggio arrivato");
+          console.log("Message received");
           $('#messages').append($('<li>').text(msg));
           $('#scrollable-content').scrollTop($('#scrollable-content').prop("scrollHeight"));
         });
@@ -42,12 +42,12 @@ function callback(data){
   }
 }
 $(document).on("submit", "form", function (e) {
-  console.log("FUNZIONNAAAAAAAAA");
+  console.log("Form submitted");
   var oForm = $(this);
   var formId = oForm.attr("id");
   switch (formId) {
     case "registerForm":
-      console.log("REGISTER CLICCATO");
+      console.log("Registering...");
       e.preventDefault();
 
       var passConf = $('#inputPasswordConfirm').val();
@@ -77,7 +77,7 @@ $(document).on("submit", "form", function (e) {
       if($(".identificator").length){
         e.preventDefault();
 
-        console.log("CHAT FORM CLICCATO");
+        console.log("Sending message...");
         socket.emit('chat message', $('#m').val());
         $('#m').val('');
       }
@@ -90,7 +90,7 @@ $(function(){
   if($(".identificator").length){
     socket = io.connect({'forceNew': true});
     socket.on('chat message', function(msg){
-      console.log("messaggio arrivato");
+      console.log("Message received");
       $('#messages').append($('<li>').text(msg));
       $('#scrollable-content').scrollTop($('#scrollable-content').prop("scrollHeight"));
     });
